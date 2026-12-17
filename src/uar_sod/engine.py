@@ -27,11 +27,13 @@ def resolve_effective_grants(
     user: UserRecord,
     dataset: GraphDataset,
     max_depth: int,
+    ignore_revoked: bool = True,
 ) -> tuple[dict[str, EffectiveGrant], int, int]:
     """BFS over direct memberships, nested AD/IAM groups, and service-account delegations."""
     adj = _build_adjacency(dataset.edges)
     grants: dict[str, EffectiveGrant] = {}
     max_chain_depth = 0
+    revoked_skipped = 0
 
     for ent in user.direct_entitlements:
         grants[ent] = EffectiveGrant(
@@ -62,14 +64,16 @@ def resolve_effective_grants(
         if depth >= max_depth:
             continue
         for edge in adj.get(node, ()):
-            # v0.1.0 defect: does not filter edge.active == False
+            if ignore_revoked and not edge.active:
+                revoked_skipped += 1
+                continue
             if edge.target in visited:
                 continue
             visited.add(edge.target)
             next_via_svc = via_svc or (edge.edge_type == "service_delegation")
             queue.append((edge.target, path + (edge.target,), depth + 1, next_via_svc))
 
-    return grants, max_chain_depth, 0
+    return grants, max_chain_depth, revoked_skipped
 
 
 def evaluate_user(
@@ -77,9 +81,15 @@ def evaluate_user(
     dataset: GraphDataset,
     policy: PolicyConfig,
     max_depth_override: int | None = None,
+    ignore_revoked_override: bool | None = None,
 ) -> UserAuditResult:
     """Evaluate flat direct UAR vs transitive SoD conflicts for a single user."""
     depth_limit = policy.max_depth if max_depth_override is None else max_depth_override
+    ignore_revoked = (
+        policy.ignore_revoked_edges
+        if ignore_revoked_override is None
+        else ignore_revoked_override
+    )
     direct_set = set(user.direct_entitlements)
     for grp in user.direct_groups:
         direct_set.update(dataset.group_entitlements.get(grp, ()))
@@ -91,7 +101,7 @@ def evaluate_user(
             break
 
     grants, max_chain_depth, skipped_revoked = resolve_effective_grants(
-        user, dataset, depth_limit
+        user, dataset, depth_limit, ignore_revoked=ignore_revoked
     )
 
     findings: list[SoDFinding] = []
@@ -139,6 +149,7 @@ def audit_corpus(
     policy: PolicyConfig,
     department: str | None = None,
     max_depth_override: int | None = None,
+    ignore_revoked_override: bool | None = None,
 ) -> AuditSummary:
     """Audit all users (or one department) and summarize flat vs transitive SoD gaps."""
     selected = (
@@ -147,7 +158,13 @@ def audit_corpus(
         else tuple(u for u in dataset.users if u.department == department)
     )
     results = tuple(
-        evaluate_user(u, dataset, policy, max_depth_override=max_depth_override)
+        evaluate_user(
+            u,
+            dataset,
+            policy,
+            max_depth_override=max_depth_override,
+            ignore_revoked_override=ignore_revoked_override,
+        )
         for u in selected
     )
     total = len(results)
@@ -195,3 +212,75 @@ def audit_corpus(
         departments=tuple(dept_stats),
         results=results,
     )
+
+
+def evaluate_postures(
+    dataset: GraphDataset,
+    policy: PolicyConfig,
+) -> list[dict[str, object]]:
+    """Compare four UAR review postures on missed conflicts, false positives, and review hours."""
+    expected_sod = {u.user_id for u in dataset.users if u.expected_hidden_sod}
+    postures = [
+        ("flat_uar_only", 1, True),
+        ("depth_2_bounded_walk", 2, True),
+        ("active_transitive_gate", policy.max_depth, True),
+        ("naive_unfiltered_graph", policy.max_depth, False),
+    ]
+    rows: list[dict[str, object]] = []
+    for name, depth, ignore_revoked in postures:
+        summary = audit_corpus(
+            dataset,
+            policy,
+            max_depth_override=depth,
+            ignore_revoked_override=ignore_revoked,
+        )
+        flagged_ids = {r.user_id for r in summary.results if not r.transitive_sod_pass}
+        leaked = len(expected_sod - flagged_ids)
+        false_pos = len(flagged_ids - expected_sod)
+        review_hours = round(len(flagged_ids) * policy.minutes_per_flagged_user / 60.0, 2)
+        rows.append(
+            {
+                "posture": name,
+                "max_depth": depth,
+                "ignore_revoked_edges": ignore_revoked,
+                "flagged_users": len(flagged_ids),
+                "conflicts_leaked": leaked,
+                "benign_false_positives": false_pos,
+                "review_hours": review_hours,
+            }
+        )
+    return rows
+
+
+def depth_limit_sweep(
+    dataset: GraphDataset,
+    policy: PolicyConfig,
+    depths: tuple[int, ...] = (1, 2, 3, 4, 5, 6),
+) -> list[dict[str, object]]:
+    """Measure conflict detection recall across bounded recursion depths."""
+    expected_sod = {u.user_id for u in dataset.users if u.expected_hidden_sod}
+    total_true = len(expected_sod)
+    rows: list[dict[str, object]] = []
+    for d in depths:
+        summary = audit_corpus(
+            dataset,
+            policy,
+            max_depth_override=d,
+            ignore_revoked_override=True,
+        )
+        caught = sum(
+            1
+            for r in summary.results
+            if not r.transitive_sod_pass and r.user_id in expected_sod
+        )
+        missed = total_true - caught
+        miss_rate = round(100.0 * missed / total_true, 2) if total_true else 0.0
+        rows.append(
+            {
+                "depth_limit": d,
+                "conflicts_caught": caught,
+                "conflicts_missed": missed,
+                "miss_rate_pct": miss_rate,
+            }
+        )
+    return rows
