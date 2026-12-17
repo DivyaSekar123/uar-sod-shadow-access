@@ -1,0 +1,32 @@
+{
+  "replay_type": "real_captured_stdout",
+  "mp4": "docs/demo.mp4",
+  "gif": "docs/demo.gif",
+  "frame_count": 67,
+  "segments": [
+    {
+      "label": "1. Compare flat UAR passes vs transitive SoD gate across all 4 departments",
+      "command": "python3 -m uar_sod.cli audit --compare",
+      "exit_code": 0,
+      "duration_ms": 48.04
+    },
+    {
+      "label": "2. Enforce strict CI blocking mode (non-zero exit code 1 on hidden SoD)",
+      "command": "python3 -m uar_sod.cli audit --strict",
+      "exit_code": 1,
+      "duration_ms": 48.48
+    },
+    {
+      "label": "3. Drill into highest-risk department (finance_ap)",
+      "command": "python3 -m uar_sod.cli audit --department finance_ap --compare",
+      "exit_code": 0,
+      "duration_ms": 44.42
+    },
+    {
+      "label": "4. Run offline unit test suite and AST line coverage",
+      "command": "python3 tools/run_tests.py",
+      "exit_code": 0,
+      "duration_ms": 1599.99
+    }
+  ]
+}
