@@ -1,0 +1,42 @@
+{
+  "experiment": "exp2_posture_tradeoff",
+  "minutes_per_flagged_user": 8.0,
+  "postures": [
+    {
+      "posture": "flat_uar_only",
+      "max_depth": 1,
+      "ignore_revoked_edges": true,
+      "flagged_users": 0,
+      "conflicts_leaked": 34,
+      "benign_false_positives": 0,
+      "review_hours": 0.0
+    },
+    {
+      "posture": "depth_2_bounded_walk",
+      "max_depth": 2,
+      "ignore_revoked_edges": true,
+      "flagged_users": 22,
+      "conflicts_leaked": 12,
+      "benign_false_positives": 0,
+      "review_hours": 2.93
+    },
+    {
+      "posture": "active_transitive_gate",
+      "max_depth": 6,
+      "ignore_revoked_edges": true,
+      "flagged_users": 34,
+      "conflicts_leaked": 0,
+      "benign_false_positives": 0,
+      "review_hours": 4.53
+    },
+    {
+      "posture": "naive_unfiltered_graph",
+      "max_depth": 6,
+      "ignore_revoked_edges": false,
+      "flagged_users": 56,
+      "conflicts_leaked": 0,
+      "benign_false_positives": 22,
+      "review_hours": 7.47
+    }
+  ]
+}

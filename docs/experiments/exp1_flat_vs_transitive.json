@@ -1,0 +1,93 @@
+{
+  "experiment": "exp1_flat_vs_transitive",
+  "total_users": 120,
+  "flat_uar_passes": 120,
+  "transitive_passes": 86,
+  "hidden_sod_users": 34,
+  "hidden_sod_rate_pct": 28.33,
+  "total_findings": 42,
+  "multi_conflict_users": 8,
+  "delegation_chain_findings": 11,
+  "revoked_edges_skipped": 22,
+  "departments": [
+    {
+      "department": "finance_ap",
+      "total_users": 30,
+      "flat_uar_passes": 30,
+      "transitive_passes": 19,
+      "hidden_sod_users": 11,
+      "hidden_sod_rate_pct": 36.67
+    },
+    {
+      "department": "iam_security",
+      "total_users": 30,
+      "flat_uar_passes": 30,
+      "transitive_passes": 22,
+      "hidden_sod_users": 8,
+      "hidden_sod_rate_pct": 26.67
+    },
+    {
+      "department": "payroll_hr",
+      "total_users": 30,
+      "flat_uar_passes": 30,
+      "transitive_passes": 25,
+      "hidden_sod_users": 5,
+      "hidden_sod_rate_pct": 16.67
+    },
+    {
+      "department": "platform_eng",
+      "total_users": 30,
+      "flat_uar_passes": 30,
+      "transitive_passes": 20,
+      "hidden_sod_users": 10,
+      "hidden_sod_rate_pct": 33.33
+    }
+  ],
+  "toxic_pair_breakdown": [
+    {
+      "pair_id": "SOD-AP-01",
+      "framework_ref": "SOX-404-AP",
+      "left_entitlement": "AP_Creator",
+      "right_entitlement": "AP_Approver",
+      "severity": "critical",
+      "conflict_count": 12,
+      "delegation_chain_count": 5
+    },
+    {
+      "pair_id": "SOD-DEV-02",
+      "framework_ref": "SOC2-CC8.1",
+      "left_entitlement": "Code_Committer",
+      "right_entitlement": "Prod_Deployer",
+      "severity": "critical",
+      "conflict_count": 10,
+      "delegation_chain_count": 6
+    },
+    {
+      "pair_id": "SOD-IAM-03",
+      "framework_ref": "ISO27001-A9.2",
+      "left_entitlement": "User_Admin",
+      "right_entitlement": "Audit_Log_Admin",
+      "severity": "high",
+      "conflict_count": 8,
+      "delegation_chain_count": 0
+    },
+    {
+      "pair_id": "SOD-DB-04",
+      "framework_ref": "PCIDSS-7.2",
+      "left_entitlement": "DB_Admin",
+      "right_entitlement": "Backup_Operator",
+      "severity": "high",
+      "conflict_count": 5,
+      "delegation_chain_count": 0
+    },
+    {
+      "pair_id": "SOD-PAY-05",
+      "framework_ref": "SOX-404-PAY",
+      "left_entitlement": "Payroll_Entry",
+      "right_entitlement": "Payroll_Approve",
+      "severity": "critical",
+      "conflict_count": 7,
+      "delegation_chain_count": 0
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "experiment": "exp3_depth_limit_sweep",
+  "total_true_conflicts": 34,
+  "sweep": [
+    {
+      "depth_limit": 1,
+      "conflicts_caught": 0,
+      "conflicts_missed": 34,
+      "miss_rate_pct": 100.0
+    },
+    {
+      "depth_limit": 2,
+      "conflicts_caught": 22,
+      "conflicts_missed": 12,
+      "miss_rate_pct": 35.29
+    },
+    {
+      "depth_limit": 3,
+      "conflicts_caught": 31,
+      "conflicts_missed": 3,
+      "miss_rate_pct": 8.82
+    },
+    {
+      "depth_limit": 4,
+      "conflicts_caught": 34,
+      "conflicts_missed": 0,
+      "miss_rate_pct": 0.0
+    },
+    {
+      "depth_limit": 5,
+      "conflicts_caught": 34,
+      "conflicts_missed": 0,
+      "miss_rate_pct": 0.0
+    },
+    {
+      "depth_limit": 6,
+      "conflicts_caught": 34,
+      "conflicts_missed": 0,
+      "miss_rate_pct": 0.0
+    }
+  ]
+}

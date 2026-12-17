@@ -21,17 +21,21 @@ def build_reference_dataset() -> dict[str, object]:
         "GRP_AP_CLERKS": ["AP_Creator"],
         "GRP_AP_REVIEW_HELPER": ["AP_Queue_View"],
         "GRP_FIN_LEGACY_BRIDGE": ["Invoice_Read"],
+        "GRP_FIN_SVC_PROXY": ["AP_Batch_Read"],
         "GRP_FIN_APPROVAL_POOL": ["AP_Approver"],
         "SVC_AP_AUTO_APPROVER": ["AP_Approver"],
         # Platform engineering nesting & CI/CD runner delegation
         "GRP_DEV_COMMITTERS": ["Code_Committer"],
         "GRP_CI_BUILDERS": ["Artifact_Upload"],
         "GRP_RELEASE_DELEGATES": ["Release_Trigger"],
+        "GRP_DEPLOY_RUNNER_POOL": ["Runner_Token"],
+        "GRP_DEPLOY_ELEVATION": ["Elevation_Ticket"],
         "SVC_PROD_DEPLOY_BOT": ["Prod_Deployer"],
         "GRP_PROD_OPS_SHADOW": ["Prod_Deployer"],
         # IAM & security nesting
         "GRP_HELPDESK_IAM": ["User_Admin"],
         "GRP_SEC_OPS_BRIDGE": ["SIEM_Query"],
+        "GRP_SEC_AUDIT_PROXY": ["Log_Index_Read"],
         "GRP_AUDIT_ARCHIVE_ADM": ["Audit_Log_Admin"],
         "SVC_SIEM_RETENTION_SA": ["Audit_Log_Admin"],
         # Database & backup nesting
@@ -67,19 +71,25 @@ def build_reference_dataset() -> dict[str, object]:
          "edge_type": "group_nesting", "active": True},
         # AP depth-3 service delegation:
         # GRP_AP_CLERKS -> GRP_FIN_LEGACY_BRIDGE -> SVC_AP_AUTO_APPROVER
-        {"source": "GRP_FIN_LEGACY_BRIDGE", "target": "SVC_AP_AUTO_APPROVER",
-         "edge_type": "service_delegation", "active": True},
-        # Dev depth-3/4 delegation:
-        # GRP_CI_BUILDERS -> GRP_RELEASE_DELEGATES -> SVC_PROD_DEPLOY_BOT
-        {"source": "GRP_CI_BUILDERS", "target": "GRP_RELEASE_DELEGATES",
+        {"source": "GRP_FIN_LEGACY_BRIDGE", "target": "GRP_FIN_SVC_PROXY",
          "edge_type": "group_nesting", "active": True},
-        {"source": "GRP_RELEASE_DELEGATES", "target": "SVC_PROD_DEPLOY_BOT",
+        {"source": "GRP_FIN_SVC_PROXY", "target": "SVC_AP_AUTO_APPROVER",
+         "edge_type": "service_delegation", "active": True},
+        # Dev depth-4 service-account delegation chain:
+        # GRP_RELEASE_DELEGATES -> GRP_DEPLOY_RUNNER_POOL -> GRP_DEPLOY_ELEVATION -> SVC
+        {"source": "GRP_RELEASE_DELEGATES", "target": "GRP_DEPLOY_RUNNER_POOL",
+         "edge_type": "group_nesting", "active": True},
+        {"source": "GRP_DEPLOY_RUNNER_POOL", "target": "GRP_DEPLOY_ELEVATION",
+         "edge_type": "group_nesting", "active": True},
+        {"source": "GRP_DEPLOY_ELEVATION", "target": "SVC_PROD_DEPLOY_BOT",
          "edge_type": "service_delegation", "active": True},
         # Dev depth-2 direct nesting
         {"source": "GRP_CI_BUILDERS", "target": "GRP_PROD_OPS_SHADOW",
          "edge_type": "group_nesting", "active": True},
         # IAM depth-3 nesting + depth-4 service delegation
-        {"source": "GRP_SEC_OPS_BRIDGE", "target": "GRP_AUDIT_ARCHIVE_ADM",
+        {"source": "GRP_SEC_OPS_BRIDGE", "target": "GRP_SEC_AUDIT_PROXY",
+         "edge_type": "group_nesting", "active": True},
+        {"source": "GRP_SEC_AUDIT_PROXY", "target": "GRP_AUDIT_ARCHIVE_ADM",
          "edge_type": "group_nesting", "active": True},
         {"source": "GRP_AUDIT_ARCHIVE_ADM", "target": "SVC_SIEM_RETENTION_SA",
          "edge_type": "service_delegation", "active": True},

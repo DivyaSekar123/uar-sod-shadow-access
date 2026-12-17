@@ -29,6 +29,9 @@
     "GRP_FIN_LEGACY_BRIDGE": [
       "Invoice_Read"
     ],
+    "GRP_FIN_SVC_PROXY": [
+      "AP_Batch_Read"
+    ],
     "GRP_FIN_APPROVAL_POOL": [
       "AP_Approver"
     ],
@@ -44,6 +47,12 @@
     "GRP_RELEASE_DELEGATES": [
       "Release_Trigger"
     ],
+    "GRP_DEPLOY_RUNNER_POOL": [
+      "Runner_Token"
+    ],
+    "GRP_DEPLOY_ELEVATION": [
+      "Elevation_Ticket"
+    ],
     "SVC_PROD_DEPLOY_BOT": [
       "Prod_Deployer"
     ],
@@ -55,6 +64,9 @@
     ],
     "GRP_SEC_OPS_BRIDGE": [
       "SIEM_Query"
+    ],
+    "GRP_SEC_AUDIT_PROXY": [
+      "Log_Index_Read"
     ],
     "GRP_AUDIT_ARCHIVE_ADM": [
       "Audit_Log_Admin"
@@ -135,18 +147,30 @@
     },
     {
       "source": "GRP_FIN_LEGACY_BRIDGE",
+      "target": "GRP_FIN_SVC_PROXY",
+      "edge_type": "group_nesting",
+      "active": true
+    },
+    {
+      "source": "GRP_FIN_SVC_PROXY",
       "target": "SVC_AP_AUTO_APPROVER",
       "edge_type": "service_delegation",
       "active": true
     },
     {
-      "source": "GRP_CI_BUILDERS",
-      "target": "GRP_RELEASE_DELEGATES",
+      "source": "GRP_RELEASE_DELEGATES",
+      "target": "GRP_DEPLOY_RUNNER_POOL",
       "edge_type": "group_nesting",
       "active": true
     },
     {
-      "source": "GRP_RELEASE_DELEGATES",
+      "source": "GRP_DEPLOY_RUNNER_POOL",
+      "target": "GRP_DEPLOY_ELEVATION",
+      "edge_type": "group_nesting",
+      "active": true
+    },
+    {
+      "source": "GRP_DEPLOY_ELEVATION",
       "target": "SVC_PROD_DEPLOY_BOT",
       "edge_type": "service_delegation",
       "active": true
@@ -159,6 +183,12 @@
     },
     {
       "source": "GRP_SEC_OPS_BRIDGE",
+      "target": "GRP_SEC_AUDIT_PROXY",
+      "edge_type": "group_nesting",
+      "active": true
+    },
+    {
+      "source": "GRP_SEC_AUDIT_PROXY",
       "target": "GRP_AUDIT_ARCHIVE_ADM",
       "edge_type": "group_nesting",
       "active": true
