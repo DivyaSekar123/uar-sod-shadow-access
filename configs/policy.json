@@ -1,0 +1,49 @@
+{
+  "max_depth": 6,
+  "strict_mode": false,
+  "max_transitive_sod_rate_pct": 0.0,
+  "ignore_revoked_edges": true,
+  "minutes_per_flagged_user": 8.0,
+  "toxic_pairs": [
+    {
+      "pair_id": "SOD-AP-01",
+      "framework_ref": "SOX-404-AP",
+      "left_entitlement": "AP_Creator",
+      "right_entitlement": "AP_Approver",
+      "severity": "critical",
+      "risk_weight": 10
+    },
+    {
+      "pair_id": "SOD-DEV-02",
+      "framework_ref": "SOC2-CC8.1",
+      "left_entitlement": "Code_Committer",
+      "right_entitlement": "Prod_Deployer",
+      "severity": "critical",
+      "risk_weight": 9
+    },
+    {
+      "pair_id": "SOD-IAM-03",
+      "framework_ref": "ISO27001-A9.2",
+      "left_entitlement": "User_Admin",
+      "right_entitlement": "Audit_Log_Admin",
+      "severity": "high",
+      "risk_weight": 8
+    },
+    {
+      "pair_id": "SOD-DB-04",
+      "framework_ref": "PCIDSS-7.2",
+      "left_entitlement": "DB_Admin",
+      "right_entitlement": "Backup_Operator",
+      "severity": "high",
+      "risk_weight": 7
+    },
+    {
+      "pair_id": "SOD-PAY-05",
+      "framework_ref": "SOX-404-PAY",
+      "left_entitlement": "Payroll_Entry",
+      "right_entitlement": "Payroll_Approve",
+      "severity": "critical",
+      "risk_weight": 10
+    }
+  ]
+}

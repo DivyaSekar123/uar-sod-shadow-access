@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "uar-sod-shadow-access"
+version = "1.0.0"
+description = "Deterministic transitive Segregation of Duties (SoD) and nested shadow access detector for User Access Reviews"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "Divya Sekar", email = "divyasekar@mycvcareer.com" }]
+dependencies = []
+
+[project.scripts]
+uar-sod = "uar_sod.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
