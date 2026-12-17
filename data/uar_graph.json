@@ -1,0 +1,1923 @@
+{
+  "schema_version": "1.0",
+  "corpus_seed": 20260401,
+  "group_entitlements": {
+    "GRP_RO_CORP_L1": [
+      "Portal_Read"
+    ],
+    "GRP_RO_FIN_L2": [
+      "Ledger_Read"
+    ],
+    "GRP_RO_AUDIT_L3": [
+      "Audit_Report_Read"
+    ],
+    "GRP_RO_EXEC_L4": [
+      "Dashboard_View"
+    ],
+    "GRP_RO_ENG_L2": [
+      "Repo_Read"
+    ],
+    "GRP_RO_METRICS_L3": [
+      "Metrics_Read"
+    ],
+    "GRP_AP_CLERKS": [
+      "AP_Creator"
+    ],
+    "GRP_AP_REVIEW_HELPER": [
+      "AP_Queue_View"
+    ],
+    "GRP_FIN_LEGACY_BRIDGE": [
+      "Invoice_Read"
+    ],
+    "GRP_FIN_APPROVAL_POOL": [
+      "AP_Approver"
+    ],
+    "SVC_AP_AUTO_APPROVER": [
+      "AP_Approver"
+    ],
+    "GRP_DEV_COMMITTERS": [
+      "Code_Committer"
+    ],
+    "GRP_CI_BUILDERS": [
+      "Artifact_Upload"
+    ],
+    "GRP_RELEASE_DELEGATES": [
+      "Release_Trigger"
+    ],
+    "SVC_PROD_DEPLOY_BOT": [
+      "Prod_Deployer"
+    ],
+    "GRP_PROD_OPS_SHADOW": [
+      "Prod_Deployer"
+    ],
+    "GRP_HELPDESK_IAM": [
+      "User_Admin"
+    ],
+    "GRP_SEC_OPS_BRIDGE": [
+      "SIEM_Query"
+    ],
+    "GRP_AUDIT_ARCHIVE_ADM": [
+      "Audit_Log_Admin"
+    ],
+    "SVC_SIEM_RETENTION_SA": [
+      "Audit_Log_Admin"
+    ],
+    "GRP_DBA_CORE": [
+      "DB_Admin"
+    ],
+    "GRP_INFRA_SNAPSHOT": [
+      "Snapshot_Trigger"
+    ],
+    "GRP_BACKUP_VAULT_OPS": [
+      "Backup_Operator"
+    ],
+    "GRP_PAYROLL_INPUT": [
+      "Payroll_Entry"
+    ],
+    "GRP_HR_COMP_BRIDGE": [
+      "Comp_View"
+    ],
+    "GRP_PAYROLL_SIGNOFF": [
+      "Payroll_Approve"
+    ],
+    "SVC_PAYROLL_BATCH_SA": [
+      "Payroll_Approve"
+    ],
+    "GRP_REVOKED_AP_BRIDGE": [
+      "Legacy_AP_Tag"
+    ],
+    "GRP_REVOKED_DEPLOY_BRIDGE": [
+      "Legacy_Deploy_Tag"
+    ],
+    "GRP_REVOKED_IAM_BRIDGE": [
+      "Legacy_IAM_Tag"
+    ],
+    "GRP_REVOKED_PAY_BRIDGE": [
+      "Legacy_Pay_Tag"
+    ]
+  },
+  "edges": [
+    {
+      "source": "GRP_RO_CORP_L1",
+      "target": "GRP_RO_FIN_L2",
+      "edge_type": "group_nesting",
+      "active": true
+    },
+    {
+      "source": "GRP_RO_FIN_L2",
+      "target": "GRP_RO_AUDIT_L3",
+      "edge_type": "group_nesting",
+      "active": true
+    },
+    {
+      "source": "GRP_RO_AUDIT_L3",
+      "target": "GRP_RO_EXEC_L4",
+      "edge_type": "group_nesting",
+      "active": true
+    },
+    {
+      "source": "GRP_RO_CORP_L1",
+      "target": "GRP_RO_ENG_L2",
+      "edge_type": "group_nesting",
+      "active": true
+    },
+    {
+      "source": "GRP_RO_ENG_L2",
+      "target": "GRP_RO_METRICS_L3",
+      "edge_type": "group_nesting",
+      "active": true
+    },
+    {
+      "source": "GRP_AP_REVIEW_HELPER",
+      "target": "GRP_FIN_APPROVAL_POOL",
+      "edge_type": "group_nesting",
+      "active": true
+    },
+    {
+      "source": "GRP_FIN_LEGACY_BRIDGE",
+      "target": "SVC_AP_AUTO_APPROVER",
+      "edge_type": "service_delegation",
+      "active": true
+    },
+    {
+      "source": "GRP_CI_BUILDERS",
+      "target": "GRP_RELEASE_DELEGATES",
+      "edge_type": "group_nesting",
+      "active": true
+    },
+    {
+      "source": "GRP_RELEASE_DELEGATES",
+      "target": "SVC_PROD_DEPLOY_BOT",
+      "edge_type": "service_delegation",
+      "active": true
+    },
+    {
+      "source": "GRP_CI_BUILDERS",
+      "target": "GRP_PROD_OPS_SHADOW",
+      "edge_type": "group_nesting",
+      "active": true
+    },
+    {
+      "source": "GRP_SEC_OPS_BRIDGE",
+      "target": "GRP_AUDIT_ARCHIVE_ADM",
+      "edge_type": "group_nesting",
+      "active": true
+    },
+    {
+      "source": "GRP_AUDIT_ARCHIVE_ADM",
+      "target": "SVC_SIEM_RETENTION_SA",
+      "edge_type": "service_delegation",
+      "active": true
+    },
+    {
+      "source": "GRP_INFRA_SNAPSHOT",
+      "target": "GRP_BACKUP_VAULT_OPS",
+      "edge_type": "group_nesting",
+      "active": true
+    },
+    {
+      "source": "GRP_HR_COMP_BRIDGE",
+      "target": "GRP_PAYROLL_SIGNOFF",
+      "edge_type": "group_nesting",
+      "active": true
+    },
+    {
+      "source": "GRP_PAYROLL_SIGNOFF",
+      "target": "SVC_PAYROLL_BATCH_SA",
+      "edge_type": "service_delegation",
+      "active": true
+    },
+    {
+      "source": "GRP_REVOKED_AP_BRIDGE",
+      "target": "GRP_FIN_APPROVAL_POOL",
+      "edge_type": "group_nesting",
+      "active": false
+    },
+    {
+      "source": "GRP_REVOKED_DEPLOY_BRIDGE",
+      "target": "SVC_PROD_DEPLOY_BOT",
+      "edge_type": "service_delegation",
+      "active": false
+    },
+    {
+      "source": "GRP_REVOKED_IAM_BRIDGE",
+      "target": "GRP_AUDIT_ARCHIVE_ADM",
+      "edge_type": "group_nesting",
+      "active": false
+    },
+    {
+      "source": "GRP_REVOKED_PAY_BRIDGE",
+      "target": "GRP_PAYROLL_SIGNOFF",
+      "edge_type": "group_nesting",
+      "active": false
+    }
+  ],
+  "users": [
+    {
+      "user_id": "USR-001",
+      "department": "finance_ap",
+      "role_title": "AP Specialist",
+      "direct_groups": [
+        "GRP_AP_CLERKS",
+        "GRP_AP_REVIEW_HELPER"
+      ],
+      "direct_entitlements": [
+        "AP_Creator"
+      ],
+      "revoked_groups": [],
+      "expected_hidden_sod": true
+    },
+    {
+      "user_id": "USR-002",
+      "department": "finance_ap",
+      "role_title": "AP Specialist",
+      "direct_groups": [
+        "GRP_AP_CLERKS",
+        "GRP_AP_REVIEW_HELPER"
+      ],
+      "direct_entitlements": [
+        "AP_Creator"
+      ],
+      "revoked_groups": [],
+      "expected_hidden_sod": true
+    },
+    {
+      "user_id": "USR-003",
+      "department": "finance_ap",
+      "role_title": "AP Specialist",
+      "direct_groups": [
+        "GRP_AP_CLERKS",
+        "GRP_AP_REVIEW_HELPER"
+      ],
+      "direct_entitlements": [
+        "AP_Creator"
+      ],
+      "revoked_groups": [],
+      "expected_hidden_sod": true
+    },
+    {
+      "user_id": "USR-004",
+      "department": "finance_ap",
+      "role_title": "AP Specialist",
+      "direct_groups": [
+        "GRP_AP_CLERKS",
+        "GRP_AP_REVIEW_HELPER"
+      ],
+      "direct_entitlements": [
+        "AP_Creator"
+      ],
+      "revoked_groups": [],
+      "expected_hidden_sod": true
+    },
+    {
+      "user_id": "USR-005",
+      "department": "finance_ap",
+      "role_title": "AP Specialist",
+      "direct_groups": [
+        "GRP_AP_CLERKS",
+        "GRP_AP_REVIEW_HELPER"
+      ],
+      "direct_entitlements": [
+        "AP_Creator"
+      ],
+      "revoked_groups": [],
+      "expected_hidden_sod": true
+    },
+    {
+      "user_id": "USR-006",
+      "department": "finance_ap",
+      "role_title": "AP Specialist",
+      "direct_groups": [
+        "GRP_AP_CLERKS",
+        "GRP_AP_REVIEW_HELPER"
+      ],
+      "direct_entitlements": [
+        "AP_Creator"
+      ],
+      "revoked_groups": [],
+      "expected_hidden_sod": true
+    },
+    {
+      "user_id": "USR-007",
+      "department": "finance_ap",
+      "role_title": "Senior AP Analyst",
+      "direct_groups": [
+        "GRP_AP_CLERKS",
+        "GRP_FIN_LEGACY_BRIDGE"
+      ],
+      "direct_entitlements": [
+        "AP_Creator"
+      ],
+      "revoked_groups": [],
+      "expected_hidden_sod": true
+    },
+    {
+      "user_id": "USR-008",
+      "department": "finance_ap",
+      "role_title": "Senior AP Analyst",
+      "direct_groups": [
+        "GRP_AP_CLERKS",
+        "GRP_FIN_LEGACY_BRIDGE"
+      ],
+      "direct_entitlements": [
+        "AP_Creator"
+      ],
+      "revoked_groups": [],
+      "expected_hidden_sod": true
+    },
+    {
+      "user_id": "USR-009",
+      "department": "finance_ap",
+      "role_title": "Senior AP Analyst",
+      "direct_groups": [
+        "GRP_AP_CLERKS",
+        "GRP_FIN_LEGACY_BRIDGE"
+      ],
+      "direct_entitlements": [
+        "AP_Creator"
+      ],
+      "revoked_groups": [],
+      "expected_hidden_sod": true
+    },
+    {
+      "user_id": "USR-010",
+      "department": "finance_ap",
+      "role_title": "Finance Operations Lead",
+      "direct_groups": [
+        "GRP_AP_CLERKS",
+        "GRP_FIN_LEGACY_BRIDGE",
+        "GRP_PAYROLL_INPUT",
+        "GRP_HR_COMP_BRIDGE"
+      ],
+      "direct_entitlements": [
+        "AP_Creator",
+        "Payroll_Entry"
+      ],
+      "revoked_groups": [],
+      "expected_hidden_sod": true
+    },
+    {
+      "user_id": "USR-011",
+      "department": "finance_ap",
+      "role_title": "Finance Operations Lead",
+      "direct_groups": [
+        "GRP_AP_CLERKS",
+        "GRP_FIN_LEGACY_BRIDGE",
+        "GRP_PAYROLL_INPUT",
+        "GRP_HR_COMP_BRIDGE"
+      ],
+      "direct_entitlements": [
+        "AP_Creator",
+        "Payroll_Entry"
+      ],
+      "revoked_groups": [],
+      "expected_hidden_sod": true
+    },
+    {
+      "user_id": "USR-012",
+      "department": "finance_ap",
+      "role_title": "AP Coordinator",
+      "direct_groups": [
+        "GRP_AP_CLERKS",
+        "GRP_REVOKED_AP_BRIDGE",
+        "GRP_RO_CORP_L1"
+      ],
+      "direct_entitlements": [
+        "AP_Creator"
+      ],
+      "revoked_groups": [
+        "GRP_REVOKED_AP_BRIDGE"
+      ],
+      "expected_hidden_sod": false
+    },
+    {
+      "user_id": "USR-013",
+      "department": "finance_ap",
+      "role_title": "AP Coordinator",
+      "direct_groups": [
+        "GRP_AP_CLERKS",
+        "GRP_REVOKED_AP_BRIDGE",
+        "GRP_RO_CORP_L1"
+      ],
+      "direct_entitlements": [
+        "AP_Creator"
+      ],
+      "revoked_groups": [
+        "GRP_REVOKED_AP_BRIDGE"
+      ],
+      "expected_hidden_sod": false
+    },
+    {
+      "user_id": "USR-014",
+      "department": "finance_ap",
+      "role_title": "AP Coordinator",
+      "direct_groups": [
+        "GRP_AP_CLERKS",
+        "GRP_REVOKED_AP_BRIDGE",
+        "GRP_RO_CORP_L1"
+      ],
+      "direct_entitlements": [
+        "AP_Creator"
+      ],
+      "revoked_groups": [
+        "GRP_REVOKED_AP_BRIDGE"
+      ],
+      "expected_hidden_sod": false
+    },
+    {
+      "user_id": "USR-015",
+      "department": "finance_ap",
+      "role_title": "AP Coordinator",
+      "direct_groups": [
+        "GRP_AP_CLERKS",
+        "GRP_REVOKED_AP_BRIDGE",
+        "GRP_RO_CORP_L1"
+      ],
+      "direct_entitlements": [
+        "AP_Creator"
+      ],
+      "revoked_groups": [
+        "GRP_REVOKED_AP_BRIDGE"
+      ],
+      "expected_hidden_sod": false
+    },
+    {
+      "user_id": "USR-016",
+      "department": "finance_ap",
+      "role_title": "AP Coordinator",
+      "direct_groups": [
+        "GRP_AP_CLERKS",
+        "GRP_REVOKED_AP_BRIDGE",
+        "GRP_RO_CORP_L1"
+      ],
+      "direct_entitlements": [
+        "AP_Creator"
+      ],
+      "revoked_groups": [
+        "GRP_REVOKED_AP_BRIDGE"
+      ],
+      "expected_hidden_sod": false
+    },
+    {
+      "user_id": "USR-017",
+      "department": "finance_ap",
+      "role_title": "AP Coordinator",
+      "direct_groups": [
+        "GRP_AP_CLERKS",
+        "GRP_REVOKED_AP_BRIDGE",
+        "GRP_RO_CORP_L1"
+      ],
+      "direct_entitlements": [
+        "AP_Creator"
+      ],
+      "revoked_groups": [
+        "GRP_REVOKED_AP_BRIDGE"
+      ],
+      "expected_hidden_sod": false
+    },
+    {
+      "user_id": "USR-018",
+      "department": "finance_ap",
+      "role_title": "Financial Reporting Analyst",
+      "direct_groups": [
+        "GRP_RO_CORP_L1"
+      ],
+      "direct_entitlements": [
+        "Portal_Read"
+      ],
+      "revoked_groups": [],
+      "expected_hidden_sod": false
+    },
+    {
+      "user_id": "USR-019",
+      "department": "finance_ap",
+      "role_title": "Financial Reporting Analyst",
+      "direct_groups": [
+        "GRP_RO_CORP_L1"
+      ],
+      "direct_entitlements": [
+        "Portal_Read"
+      ],
+      "revoked_groups": [],
+      "expected_hidden_sod": false
+    },
+    {
+      "user_id": "USR-020",
+      "department": "finance_ap",
+      "role_title": "Financial Reporting Analyst",
+      "direct_groups": [
+        "GRP_RO_CORP_L1"
+      ],
+      "direct_entitlements": [
+        "Portal_Read"
+      ],
+      "revoked_groups": [],
+      "expected_hidden_sod": false
+    },
+    {
+      "user_id": "USR-021",
+      "department": "finance_ap",
+      "role_title": "Financial Reporting Analyst",
+      "direct_groups": [
+        "GRP_RO_CORP_L1"
+      ],
+      "direct_entitlements": [
+        "Portal_Read"
+      ],
+      "revoked_groups": [],
+      "expected_hidden_sod": false
+    },
+    {
+      "user_id": "USR-022",
+      "department": "finance_ap",
+      "role_title": "Financial Reporting Analyst",
+      "direct_groups": [
+        "GRP_RO_CORP_L1"
+      ],
+      "direct_entitlements": [
+        "Portal_Read"
+      ],
+      "revoked_groups": [],
+      "expected_hidden_sod": false
+    },
+    {
+      "user_id": "USR-023",
+      "department": "finance_ap",
+      "role_title": "Financial Reporting Analyst",
+      "direct_groups": [
+        "GRP_RO_CORP_L1"
+      ],
+      "direct_entitlements": [
+        "Portal_Read"
+      ],
+      "revoked_groups": [],
+      "expected_hidden_sod": false
+    },
+    {
+      "user_id": "USR-024",
+      "department": "finance_ap",
+      "role_title": "Financial Reporting Analyst",
+      "direct_groups": [
+        "GRP_RO_CORP_L1"
+      ],
+      "direct_entitlements": [
+        "Portal_Read"
+      ],
+      "revoked_groups": [],
+      "expected_hidden_sod": false
+    },
+    {
+      "user_id": "USR-025",
+      "department": "finance_ap",
+      "role_title": "Financial Reporting Analyst",
+      "direct_groups": [
+        "GRP_RO_CORP_L1"
+      ],
+      "direct_entitlements": [
+        "Portal_Read"
+      ],
+      "revoked_groups": [],
+      "expected_hidden_sod": false
+    },
+    {
+      "user_id": "USR-026",
+      "department": "finance_ap",
+      "role_title": "Financial Reporting Analyst",
+      "direct_groups": [
+        "GRP_RO_CORP_L1"
+      ],
+      "direct_entitlements": [
+        "Portal_Read"
+      ],
+      "revoked_groups": [],
+      "expected_hidden_sod": false
+    },
+    {
+      "user_id": "USR-027",
+      "department": "finance_ap",
+      "role_title": "Financial Reporting Analyst",
+      "direct_groups": [
+        "GRP_RO_CORP_L1"
+      ],
+      "direct_entitlements": [
+        "Portal_Read"
+      ],
+      "revoked_groups": [],
+      "expected_hidden_sod": false
+    },
+    {
+      "user_id": "USR-028",
+      "department": "finance_ap",
+      "role_title": "Financial Reporting Analyst",
+      "direct_groups": [
+        "GRP_RO_CORP_L1"
+      ],
+      "direct_entitlements": [
+        "Portal_Read"
+      ],
+      "revoked_groups": [],
+      "expected_hidden_sod": false
+    },
+    {
+      "user_id": "USR-029",
+      "department": "finance_ap",
+      "role_title": "Financial Reporting Analyst",
+      "direct_groups": [
+        "GRP_RO_CORP_L1"
+      ],
+      "direct_entitlements": [
+        "Portal_Read"
+      ],
+      "revoked_groups": [],
+      "expected_hidden_sod": false
+    },
+    {
+      "user_id": "USR-030",
+      "department": "finance_ap",
+      "role_title": "Financial Reporting Analyst",
+      "direct_groups": [
+        "GRP_RO_CORP_L1"
+      ],
+      "direct_entitlements": [
+        "Portal_Read"
+      ],
+      "revoked_groups": [],
+      "expected_hidden_sod": false
+    },
+    {
+      "user_id": "USR-031",
+      "department": "platform_eng",
+      "role_title": "Backend Engineer",
+      "direct_groups": [
+        "GRP_DEV_COMMITTERS",
+        "GRP_CI_BUILDERS"
+      ],
+      "direct_entitlements": [
+        "Code_Committer"
+      ],
+      "revoked_groups": [],
+      "expected_hidden_sod": true
+    },
+    {
+      "user_id": "USR-032",
+      "department": "platform_eng",
+      "role_title": "Backend Engineer",
+      "direct_groups": [
+        "GRP_DEV_COMMITTERS",
+        "GRP_CI_BUILDERS"
+      ],
+      "direct_entitlements": [
+        "Code_Committer"
+      ],
+      "revoked_groups": [],
+      "expected_hidden_sod": true
+    },
+    {
+      "user_id": "USR-033",
+      "department": "platform_eng",
+      "role_title": "Backend Engineer",
+      "direct_groups": [
+        "GRP_DEV_COMMITTERS",
+        "GRP_CI_BUILDERS"
+      ],
+      "direct_entitlements": [
+        "Code_Committer"
+      ],
+      "revoked_groups": [],
+      "expected_hidden_sod": true
+    },
+    {
+      "user_id": "USR-034",
+      "department": "platform_eng",
+      "role_title": "Backend Engineer",
+      "direct_groups": [
+        "GRP_DEV_COMMITTERS",
+        "GRP_CI_BUILDERS"
+      ],
+      "direct_entitlements": [
+        "Code_Committer"
+      ],
+      "revoked_groups": [],
+      "expected_hidden_sod": true
+    },
+    {
+      "user_id": "USR-035",
+      "department": "platform_eng",
+      "role_title": "Site Reliability Engineer",
+      "direct_groups": [
+        "GRP_DEV_COMMITTERS",
+        "GRP_RELEASE_DELEGATES"
+      ],
+      "direct_entitlements": [
+        "Code_Committer"
+      ],
+      "revoked_groups": [],
+      "expected_hidden_sod": true
+    },
+    {
+      "user_id": "USR-036",
+      "department": "platform_eng",
+      "role_title": "Site Reliability Engineer",
+      "direct_groups": [
+        "GRP_DEV_COMMITTERS",
+        "GRP_RELEASE_DELEGATES"
+      ],
+      "direct_entitlements": [
+        "Code_Committer"
+      ],
+      "revoked_groups": [],
+      "expected_hidden_sod": true
+    },
+    {
+      "user_id": "USR-037",
+      "department": "platform_eng",
+      "role_title": "Site Reliability Engineer",
+      "direct_groups": [
+        "GRP_DEV_COMMITTERS",
+        "GRP_RELEASE_DELEGATES"
+      ],
+      "direct_entitlements": [
+        "Code_Committer"
+      ],
+      "revoked_groups": [],
+      "expected_hidden_sod": true
+    },
+    {
+      "user_id": "USR-038",
+      "department": "platform_eng",
+      "role_title": "Principal Platform Engineer",
+      "direct_groups": [
+        "GRP_DEV_COMMITTERS",
+        "GRP_RELEASE_DELEGATES",
+        "GRP_DBA_CORE",
+        "GRP_INFRA_SNAPSHOT"
+      ],
+      "direct_entitlements": [
+        "Code_Committer",
+        "DB_Admin"
+      ],
+      "revoked_groups": [],
+      "expected_hidden_sod": true
+    },
+    {
+      "user_id": "USR-039",
+      "department": "platform_eng",
+      "role_title": "Principal Platform Engineer",
+      "direct_groups": [
+        "GRP_DEV_COMMITTERS",
+        "GRP_RELEASE_DELEGATES",
+        "GRP_DBA_CORE",
+        "GRP_INFRA_SNAPSHOT"
+      ],
+      "direct_entitlements": [
+        "Code_Committer",
+        "DB_Admin"
+      ],
+      "revoked_groups": [],
+      "expected_hidden_sod": true
+    },
+    {
+      "user_id": "USR-040",
+      "department": "platform_eng",
+      "role_title": "Principal Platform Engineer",
+      "direct_groups": [
+        "GRP_DEV_COMMITTERS",
+        "GRP_RELEASE_DELEGATES",
+        "GRP_DBA_CORE",
+        "GRP_INFRA_SNAPSHOT"
+      ],
+      "direct_entitlements": [
+        "Code_Committer",
+        "DB_Admin"
+      ],
+      "revoked_groups": [],
+      "expected_hidden_sod": true
+    },
+    {
+      "user_id": "USR-041",
+      "department": "platform_eng",
+      "role_title": "Software Engineer",
+      "direct_groups": [
+        "GRP_DEV_COMMITTERS",
+        "GRP_REVOKED_DEPLOY_BRIDGE",
+        "GRP_RO_CORP_L1"
+      ],
+      "direct_entitlements": [
+        "Code_Committer"
+      ],
+      "revoked_groups": [
+        "GRP_REVOKED_DEPLOY_BRIDGE"
+      ],
+      "expected_hidden_sod": false
+    },
+    {
+      "user_id": "USR-042",
+      "department": "platform_eng",
+      "role_title": "Software Engineer",
+      "direct_groups": [
+        "GRP_DEV_COMMITTERS",
+        "GRP_REVOKED_DEPLOY_BRIDGE",
+        "GRP_RO_CORP_L1"
+      ],
+      "direct_entitlements": [
+        "Code_Committer"
+      ],
+      "revoked_groups": [
+        "GRP_REVOKED_DEPLOY_BRIDGE"
+      ],
+      "expected_hidden_sod": false
+    },
+    {
+      "user_id": "USR-043",
+      "department": "platform_eng",
+      "role_title": "Software Engineer",
+      "direct_groups": [
+        "GRP_DEV_COMMITTERS",
+        "GRP_REVOKED_DEPLOY_BRIDGE",
+        "GRP_RO_CORP_L1"
+      ],
+      "direct_entitlements": [
+        "Code_Committer"
+      ],
+      "revoked_groups": [
+        "GRP_REVOKED_DEPLOY_BRIDGE"
+      ],
+      "expected_hidden_sod": false
+    },
+    {
+      "user_id": "USR-044",
+      "department": "platform_eng",
+      "role_title": "Software Engineer",
+      "direct_groups": [
+        "GRP_DEV_COMMITTERS",
+        "GRP_REVOKED_DEPLOY_BRIDGE",
+        "GRP_RO_CORP_L1"
+      ],
+      "direct_entitlements": [
+        "Code_Committer"
+      ],
+      "revoked_groups": [
+        "GRP_REVOKED_DEPLOY_BRIDGE"
+      ],
+      "expected_hidden_sod": false
+    },
+    {
+      "user_id": "USR-045",
+      "department": "platform_eng",
+      "role_title": "Software Engineer",
+      "direct_groups": [
+        "GRP_DEV_COMMITTERS",
+        "GRP_REVOKED_DEPLOY_BRIDGE",
+        "GRP_RO_CORP_L1"
+      ],
+      "direct_entitlements": [
+        "Code_Committer"
+      ],
+      "revoked_groups": [
+        "GRP_REVOKED_DEPLOY_BRIDGE"
+      ],
+      "expected_hidden_sod": false
+    },
+    {
+      "user_id": "USR-046",
+      "department": "platform_eng",
+      "role_title": "Software Engineer",
+      "direct_groups": [
+        "GRP_DEV_COMMITTERS",
+        "GRP_REVOKED_DEPLOY_BRIDGE",
+        "GRP_RO_CORP_L1"
+      ],
+      "direct_entitlements": [
+        "Code_Committer"
+      ],
+      "revoked_groups": [
+        "GRP_REVOKED_DEPLOY_BRIDGE"
+      ],
+      "expected_hidden_sod": false
+    },
+    {
+      "user_id": "USR-047",
+      "department": "platform_eng",
+      "role_title": "QA Automation Engineer",
+      "direct_groups": [
+        "GRP_RO_CORP_L1"
+      ],
+      "direct_entitlements": [
+        "Repo_Read"
+      ],
+      "revoked_groups": [],
+      "expected_hidden_sod": false
+    },
+    {
+      "user_id": "USR-048",
+      "department": "platform_eng",
+      "role_title": "QA Automation Engineer",
+      "direct_groups": [
+        "GRP_RO_CORP_L1"
+      ],
+      "direct_entitlements": [
+        "Repo_Read"
+      ],
+      "revoked_groups": [],
+      "expected_hidden_sod": false
+    },
+    {
+      "user_id": "USR-049",
+      "department": "platform_eng",
+      "role_title": "QA Automation Engineer",
+      "direct_groups": [
+        "GRP_RO_CORP_L1"
+      ],
+      "direct_entitlements": [
+        "Repo_Read"
+      ],
+      "revoked_groups": [],
+      "expected_hidden_sod": false
+    },
+    {
+      "user_id": "USR-050",
+      "department": "platform_eng",
+      "role_title": "QA Automation Engineer",
+      "direct_groups": [
+        "GRP_RO_CORP_L1"
+      ],
+      "direct_entitlements": [
+        "Repo_Read"
+      ],
+      "revoked_groups": [],
+      "expected_hidden_sod": false
+    },
+    {
+      "user_id": "USR-051",
+      "department": "platform_eng",
+      "role_title": "QA Automation Engineer",
+      "direct_groups": [
+        "GRP_RO_CORP_L1"
+      ],
+      "direct_entitlements": [
+        "Repo_Read"
+      ],
+      "revoked_groups": [],
+      "expected_hidden_sod": false
+    },
+    {
+      "user_id": "USR-052",
+      "department": "platform_eng",
+      "role_title": "QA Automation Engineer",
+      "direct_groups": [
+        "GRP_RO_CORP_L1"
+      ],
+      "direct_entitlements": [
+        "Repo_Read"
+      ],
+      "revoked_groups": [],
+      "expected_hidden_sod": false
+    },
+    {
+      "user_id": "USR-053",
+      "department": "platform_eng",
+      "role_title": "QA Automation Engineer",
+      "direct_groups": [
+        "GRP_RO_CORP_L1"
+      ],
+      "direct_entitlements": [
+        "Repo_Read"
+      ],
+      "revoked_groups": [],
+      "expected_hidden_sod": false
+    },
+    {
+      "user_id": "USR-054",
+      "department": "platform_eng",
+      "role_title": "QA Automation Engineer",
+      "direct_groups": [
+        "GRP_RO_CORP_L1"
+      ],
+      "direct_entitlements": [
+        "Repo_Read"
+      ],
+      "revoked_groups": [],
+      "expected_hidden_sod": false
+    },
+    {
+      "user_id": "USR-055",
+      "department": "platform_eng",
+      "role_title": "QA Automation Engineer",
+      "direct_groups": [
+        "GRP_RO_CORP_L1"
+      ],
+      "direct_entitlements": [
+        "Repo_Read"
+      ],
+      "revoked_groups": [],
+      "expected_hidden_sod": false
+    },
+    {
+      "user_id": "USR-056",
+      "department": "platform_eng",
+      "role_title": "QA Automation Engineer",
+      "direct_groups": [
+        "GRP_RO_CORP_L1"
+      ],
+      "direct_entitlements": [
+        "Repo_Read"
+      ],
+      "revoked_groups": [],
+      "expected_hidden_sod": false
+    },
+    {
+      "user_id": "USR-057",
+      "department": "platform_eng",
+      "role_title": "QA Automation Engineer",
+      "direct_groups": [
+        "GRP_RO_CORP_L1"
+      ],
+      "direct_entitlements": [
+        "Repo_Read"
+      ],
+      "revoked_groups": [],
+      "expected_hidden_sod": false
+    },
+    {
+      "user_id": "USR-058",
+      "department": "platform_eng",
+      "role_title": "QA Automation Engineer",
+      "direct_groups": [
+        "GRP_RO_CORP_L1"
+      ],
+      "direct_entitlements": [
+        "Repo_Read"
+      ],
+      "revoked_groups": [],
+      "expected_hidden_sod": false
+    },
+    {
+      "user_id": "USR-059",
+      "department": "platform_eng",
+      "role_title": "QA Automation Engineer",
+      "direct_groups": [
+        "GRP_RO_CORP_L1"
+      ],
+      "direct_entitlements": [
+        "Repo_Read"
+      ],
+      "revoked_groups": [],
+      "expected_hidden_sod": false
+    },
+    {
+      "user_id": "USR-060",
+      "department": "platform_eng",
+      "role_title": "QA Automation Engineer",
+      "direct_groups": [
+        "GRP_RO_CORP_L1"
+      ],
+      "direct_entitlements": [
+        "Repo_Read"
+      ],
+      "revoked_groups": [],
+      "expected_hidden_sod": false
+    },
+    {
+      "user_id": "USR-061",
+      "department": "iam_security",
+      "role_title": "IAM Administrator",
+      "direct_groups": [
+        "GRP_HELPDESK_IAM",
+        "GRP_SEC_OPS_BRIDGE"
+      ],
+      "direct_entitlements": [
+        "User_Admin"
+      ],
+      "revoked_groups": [],
+      "expected_hidden_sod": true
+    },
+    {
+      "user_id": "USR-062",
+      "department": "iam_security",
+      "role_title": "IAM Administrator",
+      "direct_groups": [
+        "GRP_HELPDESK_IAM",
+        "GRP_SEC_OPS_BRIDGE"
+      ],
+      "direct_entitlements": [
+        "User_Admin"
+      ],
+      "revoked_groups": [],
+      "expected_hidden_sod": true
+    },
+    {
+      "user_id": "USR-063",
+      "department": "iam_security",
+      "role_title": "IAM Administrator",
+      "direct_groups": [
+        "GRP_HELPDESK_IAM",
+        "GRP_SEC_OPS_BRIDGE"
+      ],
+      "direct_entitlements": [
+        "User_Admin"
+      ],
+      "revoked_groups": [],
+      "expected_hidden_sod": true
+    },
+    {
+      "user_id": "USR-064",
+      "department": "iam_security",
+      "role_title": "IAM Administrator",
+      "direct_groups": [
+        "GRP_HELPDESK_IAM",
+        "GRP_SEC_OPS_BRIDGE"
+      ],
+      "direct_entitlements": [
+        "User_Admin"
+      ],
+      "revoked_groups": [],
+      "expected_hidden_sod": true
+    },
+    {
+      "user_id": "USR-065",
+      "department": "iam_security",
+      "role_title": "IAM Administrator",
+      "direct_groups": [
+        "GRP_HELPDESK_IAM",
+        "GRP_SEC_OPS_BRIDGE"
+      ],
+      "direct_entitlements": [
+        "User_Admin"
+      ],
+      "revoked_groups": [],
+      "expected_hidden_sod": true
+    },
+    {
+      "user_id": "USR-066",
+      "department": "iam_security",
+      "role_title": "IAM Administrator",
+      "direct_groups": [
+        "GRP_HELPDESK_IAM",
+        "GRP_SEC_OPS_BRIDGE"
+      ],
+      "direct_entitlements": [
+        "User_Admin"
+      ],
+      "revoked_groups": [],
+      "expected_hidden_sod": true
+    },
+    {
+      "user_id": "USR-067",
+      "department": "iam_security",
+      "role_title": "Cloud Security Architect",
+      "direct_groups": [
+        "GRP_HELPDESK_IAM",
+        "GRP_SEC_OPS_BRIDGE",
+        "GRP_DBA_CORE",
+        "GRP_INFRA_SNAPSHOT"
+      ],
+      "direct_entitlements": [
+        "User_Admin",
+        "DB_Admin"
+      ],
+      "revoked_groups": [],
+      "expected_hidden_sod": true
+    },
+    {
+      "user_id": "USR-068",
+      "department": "iam_security",
+      "role_title": "Cloud Security Architect",
+      "direct_groups": [
+        "GRP_HELPDESK_IAM",
+        "GRP_SEC_OPS_BRIDGE",
+        "GRP_DBA_CORE",
+        "GRP_INFRA_SNAPSHOT"
+      ],
+      "direct_entitlements": [
+        "User_Admin",
+        "DB_Admin"
+      ],
+      "revoked_groups": [],
+      "expected_hidden_sod": true
+    },
+    {
+      "user_id": "USR-069",
+      "department": "iam_security",
+      "role_title": "Identity Support Analyst",
+      "direct_groups": [
+        "GRP_HELPDESK_IAM",
+        "GRP_REVOKED_IAM_BRIDGE",
+        "GRP_RO_CORP_L1"
+      ],
+      "direct_entitlements": [
+        "User_Admin"
+      ],
+      "revoked_groups": [
+        "GRP_REVOKED_IAM_BRIDGE"
+      ],
+      "expected_hidden_sod": false
+    },
+    {
+      "user_id": "USR-070",
+      "department": "iam_security",
+      "role_title": "Identity Support Analyst",
+      "direct_groups": [
+        "GRP_HELPDESK_IAM",
+        "GRP_REVOKED_IAM_BRIDGE",
+        "GRP_RO_CORP_L1"
+      ],
+      "direct_entitlements": [
+        "User_Admin"
+      ],
+      "revoked_groups": [
+        "GRP_REVOKED_IAM_BRIDGE"
+      ],
+      "expected_hidden_sod": false
+    },
+    {
+      "user_id": "USR-071",
+      "department": "iam_security",
+      "role_title": "Identity Support Analyst",
+      "direct_groups": [
+        "GRP_HELPDESK_IAM",
+        "GRP_REVOKED_IAM_BRIDGE",
+        "GRP_RO_CORP_L1"
+      ],
+      "direct_entitlements": [
+        "User_Admin"
+      ],
+      "revoked_groups": [
+        "GRP_REVOKED_IAM_BRIDGE"
+      ],
+      "expected_hidden_sod": false
+    },
+    {
+      "user_id": "USR-072",
+      "department": "iam_security",
+      "role_title": "Identity Support Analyst",
+      "direct_groups": [
+        "GRP_HELPDESK_IAM",
+        "GRP_REVOKED_IAM_BRIDGE",
+        "GRP_RO_CORP_L1"
+      ],
+      "direct_entitlements": [
+        "User_Admin"
+      ],
+      "revoked_groups": [
+        "GRP_REVOKED_IAM_BRIDGE"
+      ],
+      "expected_hidden_sod": false
+    },
+    {
+      "user_id": "USR-073",
+      "department": "iam_security",
+      "role_title": "Identity Support Analyst",
+      "direct_groups": [
+        "GRP_HELPDESK_IAM",
+        "GRP_REVOKED_IAM_BRIDGE",
+        "GRP_RO_CORP_L1"
+      ],
+      "direct_entitlements": [
+        "User_Admin"
+      ],
+      "revoked_groups": [
+        "GRP_REVOKED_IAM_BRIDGE"
+      ],
+      "expected_hidden_sod": false
+    },
+    {
+      "user_id": "USR-074",
+      "department": "iam_security",
+      "role_title": "GRC Compliance Analyst",
+      "direct_groups": [
+        "GRP_RO_CORP_L1"
+      ],
+      "direct_entitlements": [
+        "Audit_Report_Read"
+      ],
+      "revoked_groups": [],
+      "expected_hidden_sod": false
+    },
+    {
+      "user_id": "USR-075",
+      "department": "iam_security",
+      "role_title": "GRC Compliance Analyst",
+      "direct_groups": [
+        "GRP_RO_CORP_L1"
+      ],
+      "direct_entitlements": [
+        "Audit_Report_Read"
+      ],
+      "revoked_groups": [],
+      "expected_hidden_sod": false
+    },
+    {
+      "user_id": "USR-076",
+      "department": "iam_security",
+      "role_title": "GRC Compliance Analyst",
+      "direct_groups": [
+        "GRP_RO_CORP_L1"
+      ],
+      "direct_entitlements": [
+        "Audit_Report_Read"
+      ],
+      "revoked_groups": [],
+      "expected_hidden_sod": false
+    },
+    {
+      "user_id": "USR-077",
+      "department": "iam_security",
+      "role_title": "GRC Compliance Analyst",
+      "direct_groups": [
+        "GRP_RO_CORP_L1"
+      ],
+      "direct_entitlements": [
+        "Audit_Report_Read"
+      ],
+      "revoked_groups": [],
+      "expected_hidden_sod": false
+    },
+    {
+      "user_id": "USR-078",
+      "department": "iam_security",
+      "role_title": "GRC Compliance Analyst",
+      "direct_groups": [
+        "GRP_RO_CORP_L1"
+      ],
+      "direct_entitlements": [
+        "Audit_Report_Read"
+      ],
+      "revoked_groups": [],
+      "expected_hidden_sod": false
+    },
+    {
+      "user_id": "USR-079",
+      "department": "iam_security",
+      "role_title": "GRC Compliance Analyst",
+      "direct_groups": [
+        "GRP_RO_CORP_L1"
+      ],
+      "direct_entitlements": [
+        "Audit_Report_Read"
+      ],
+      "revoked_groups": [],
+      "expected_hidden_sod": false
+    },
+    {
+      "user_id": "USR-080",
+      "department": "iam_security",
+      "role_title": "GRC Compliance Analyst",
+      "direct_groups": [
+        "GRP_RO_CORP_L1"
+      ],
+      "direct_entitlements": [
+        "Audit_Report_Read"
+      ],
+      "revoked_groups": [],
+      "expected_hidden_sod": false
+    },
+    {
+      "user_id": "USR-081",
+      "department": "iam_security",
+      "role_title": "GRC Compliance Analyst",
+      "direct_groups": [
+        "GRP_RO_CORP_L1"
+      ],
+      "direct_entitlements": [
+        "Audit_Report_Read"
+      ],
+      "revoked_groups": [],
+      "expected_hidden_sod": false
+    },
+    {
+      "user_id": "USR-082",
+      "department": "iam_security",
+      "role_title": "GRC Compliance Analyst",
+      "direct_groups": [
+        "GRP_RO_CORP_L1"
+      ],
+      "direct_entitlements": [
+        "Audit_Report_Read"
+      ],
+      "revoked_groups": [],
+      "expected_hidden_sod": false
+    },
+    {
+      "user_id": "USR-083",
+      "department": "iam_security",
+      "role_title": "GRC Compliance Analyst",
+      "direct_groups": [
+        "GRP_RO_CORP_L1"
+      ],
+      "direct_entitlements": [
+        "Audit_Report_Read"
+      ],
+      "revoked_groups": [],
+      "expected_hidden_sod": false
+    },
+    {
+      "user_id": "USR-084",
+      "department": "iam_security",
+      "role_title": "GRC Compliance Analyst",
+      "direct_groups": [
+        "GRP_RO_CORP_L1"
+      ],
+      "direct_entitlements": [
+        "Audit_Report_Read"
+      ],
+      "revoked_groups": [],
+      "expected_hidden_sod": false
+    },
+    {
+      "user_id": "USR-085",
+      "department": "iam_security",
+      "role_title": "GRC Compliance Analyst",
+      "direct_groups": [
+        "GRP_RO_CORP_L1"
+      ],
+      "direct_entitlements": [
+        "Audit_Report_Read"
+      ],
+      "revoked_groups": [],
+      "expected_hidden_sod": false
+    },
+    {
+      "user_id": "USR-086",
+      "department": "iam_security",
+      "role_title": "GRC Compliance Analyst",
+      "direct_groups": [
+        "GRP_RO_CORP_L1"
+      ],
+      "direct_entitlements": [
+        "Audit_Report_Read"
+      ],
+      "revoked_groups": [],
+      "expected_hidden_sod": false
+    },
+    {
+      "user_id": "USR-087",
+      "department": "iam_security",
+      "role_title": "GRC Compliance Analyst",
+      "direct_groups": [
+        "GRP_RO_CORP_L1"
+      ],
+      "direct_entitlements": [
+        "Audit_Report_Read"
+      ],
+      "revoked_groups": [],
+      "expected_hidden_sod": false
+    },
+    {
+      "user_id": "USR-088",
+      "department": "iam_security",
+      "role_title": "GRC Compliance Analyst",
+      "direct_groups": [
+        "GRP_RO_CORP_L1"
+      ],
+      "direct_entitlements": [
+        "Audit_Report_Read"
+      ],
+      "revoked_groups": [],
+      "expected_hidden_sod": false
+    },
+    {
+      "user_id": "USR-089",
+      "department": "iam_security",
+      "role_title": "GRC Compliance Analyst",
+      "direct_groups": [
+        "GRP_RO_CORP_L1"
+      ],
+      "direct_entitlements": [
+        "Audit_Report_Read"
+      ],
+      "revoked_groups": [],
+      "expected_hidden_sod": false
+    },
+    {
+      "user_id": "USR-090",
+      "department": "iam_security",
+      "role_title": "GRC Compliance Analyst",
+      "direct_groups": [
+        "GRP_RO_CORP_L1"
+      ],
+      "direct_entitlements": [
+        "Audit_Report_Read"
+      ],
+      "revoked_groups": [],
+      "expected_hidden_sod": false
+    },
+    {
+      "user_id": "USR-091",
+      "department": "payroll_hr",
+      "role_title": "Payroll Specialist",
+      "direct_groups": [
+        "GRP_PAYROLL_INPUT",
+        "GRP_HR_COMP_BRIDGE"
+      ],
+      "direct_entitlements": [
+        "Payroll_Entry"
+      ],
+      "revoked_groups": [],
+      "expected_hidden_sod": true
+    },
+    {
+      "user_id": "USR-092",
+      "department": "payroll_hr",
+      "role_title": "Payroll Specialist",
+      "direct_groups": [
+        "GRP_PAYROLL_INPUT",
+        "GRP_HR_COMP_BRIDGE"
+      ],
+      "direct_entitlements": [
+        "Payroll_Entry"
+      ],
+      "revoked_groups": [],
+      "expected_hidden_sod": true
+    },
+    {
+      "user_id": "USR-093",
+      "department": "payroll_hr",
+      "role_title": "Payroll Specialist",
+      "direct_groups": [
+        "GRP_PAYROLL_INPUT",
+        "GRP_HR_COMP_BRIDGE"
+      ],
+      "direct_entitlements": [
+        "Payroll_Entry"
+      ],
+      "revoked_groups": [],
+      "expected_hidden_sod": true
+    },
+    {
+      "user_id": "USR-094",
+      "department": "payroll_hr",
+      "role_title": "Payroll Specialist",
+      "direct_groups": [
+        "GRP_PAYROLL_INPUT",
+        "GRP_HR_COMP_BRIDGE"
+      ],
+      "direct_entitlements": [
+        "Payroll_Entry"
+      ],
+      "revoked_groups": [],
+      "expected_hidden_sod": true
+    },
+    {
+      "user_id": "USR-095",
+      "department": "payroll_hr",
+      "role_title": "Payroll Operations Manager",
+      "direct_groups": [
+        "GRP_PAYROLL_INPUT",
+        "GRP_HR_COMP_BRIDGE",
+        "GRP_AP_CLERKS",
+        "GRP_AP_REVIEW_HELPER"
+      ],
+      "direct_entitlements": [
+        "Payroll_Entry",
+        "AP_Creator"
+      ],
+      "revoked_groups": [],
+      "expected_hidden_sod": true
+    },
+    {
+      "user_id": "USR-096",
+      "department": "payroll_hr",
+      "role_title": "HRIS Analyst",
+      "direct_groups": [
+        "GRP_PAYROLL_INPUT",
+        "GRP_REVOKED_PAY_BRIDGE",
+        "GRP_RO_CORP_L1"
+      ],
+      "direct_entitlements": [
+        "Payroll_Entry"
+      ],
+      "revoked_groups": [
+        "GRP_REVOKED_PAY_BRIDGE"
+      ],
+      "expected_hidden_sod": false
+    },
+    {
+      "user_id": "USR-097",
+      "department": "payroll_hr",
+      "role_title": "HRIS Analyst",
+      "direct_groups": [
+        "GRP_PAYROLL_INPUT",
+        "GRP_REVOKED_PAY_BRIDGE",
+        "GRP_RO_CORP_L1"
+      ],
+      "direct_entitlements": [
+        "Payroll_Entry"
+      ],
+      "revoked_groups": [
+        "GRP_REVOKED_PAY_BRIDGE"
+      ],
+      "expected_hidden_sod": false
+    },
+    {
+      "user_id": "USR-098",
+      "department": "payroll_hr",
+      "role_title": "HRIS Analyst",
+      "direct_groups": [
+        "GRP_PAYROLL_INPUT",
+        "GRP_REVOKED_PAY_BRIDGE",
+        "GRP_RO_CORP_L1"
+      ],
+      "direct_entitlements": [
+        "Payroll_Entry"
+      ],
+      "revoked_groups": [
+        "GRP_REVOKED_PAY_BRIDGE"
+      ],
+      "expected_hidden_sod": false
+    },
+    {
+      "user_id": "USR-099",
+      "department": "payroll_hr",
+      "role_title": "HRIS Analyst",
+      "direct_groups": [
+        "GRP_PAYROLL_INPUT",
+        "GRP_REVOKED_PAY_BRIDGE",
+        "GRP_RO_CORP_L1"
+      ],
+      "direct_entitlements": [
+        "Payroll_Entry"
+      ],
+      "revoked_groups": [
+        "GRP_REVOKED_PAY_BRIDGE"
+      ],
+      "expected_hidden_sod": false
+    },
+    {
+      "user_id": "USR-100",
+      "department": "payroll_hr",
+      "role_title": "HRIS Analyst",
+      "direct_groups": [
+        "GRP_PAYROLL_INPUT",
+        "GRP_REVOKED_PAY_BRIDGE",
+        "GRP_RO_CORP_L1"
+      ],
+      "direct_entitlements": [
+        "Payroll_Entry"
+      ],
+      "revoked_groups": [
+        "GRP_REVOKED_PAY_BRIDGE"
+      ],
+      "expected_hidden_sod": false
+    },
+    {
+      "user_id": "USR-101",
+      "department": "payroll_hr",
+      "role_title": "People Operations Partner",
+      "direct_groups": [
+        "GRP_RO_CORP_L1"
+      ],
+      "direct_entitlements": [
+        "Portal_Read"
+      ],
+      "revoked_groups": [],
+      "expected_hidden_sod": false
+    },
+    {
+      "user_id": "USR-102",
+      "department": "payroll_hr",
+      "role_title": "People Operations Partner",
+      "direct_groups": [
+        "GRP_RO_CORP_L1"
+      ],
+      "direct_entitlements": [
+        "Portal_Read"
+      ],
+      "revoked_groups": [],
+      "expected_hidden_sod": false
+    },
+    {
+      "user_id": "USR-103",
+      "department": "payroll_hr",
+      "role_title": "People Operations Partner",
+      "direct_groups": [
+        "GRP_RO_CORP_L1"
+      ],
+      "direct_entitlements": [
+        "Portal_Read"
+      ],
+      "revoked_groups": [],
+      "expected_hidden_sod": false
+    },
+    {
+      "user_id": "USR-104",
+      "department": "payroll_hr",
+      "role_title": "People Operations Partner",
+      "direct_groups": [
+        "GRP_RO_CORP_L1"
+      ],
+      "direct_entitlements": [
+        "Portal_Read"
+      ],
+      "revoked_groups": [],
+      "expected_hidden_sod": false
+    },
+    {
+      "user_id": "USR-105",
+      "department": "payroll_hr",
+      "role_title": "People Operations Partner",
+      "direct_groups": [
+        "GRP_RO_CORP_L1"
+      ],
+      "direct_entitlements": [
+        "Portal_Read"
+      ],
+      "revoked_groups": [],
+      "expected_hidden_sod": false
+    },
+    {
+      "user_id": "USR-106",
+      "department": "payroll_hr",
+      "role_title": "People Operations Partner",
+      "direct_groups": [
+        "GRP_RO_CORP_L1"
+      ],
+      "direct_entitlements": [
+        "Portal_Read"
+      ],
+      "revoked_groups": [],
+      "expected_hidden_sod": false
+    },
+    {
+      "user_id": "USR-107",
+      "department": "payroll_hr",
+      "role_title": "People Operations Partner",
+      "direct_groups": [
+        "GRP_RO_CORP_L1"
+      ],
+      "direct_entitlements": [
+        "Portal_Read"
+      ],
+      "revoked_groups": [],
+      "expected_hidden_sod": false
+    },
+    {
+      "user_id": "USR-108",
+      "department": "payroll_hr",
+      "role_title": "People Operations Partner",
+      "direct_groups": [
+        "GRP_RO_CORP_L1"
+      ],
+      "direct_entitlements": [
+        "Portal_Read"
+      ],
+      "revoked_groups": [],
+      "expected_hidden_sod": false
+    },
+    {
+      "user_id": "USR-109",
+      "department": "payroll_hr",
+      "role_title": "People Operations Partner",
+      "direct_groups": [
+        "GRP_RO_CORP_L1"
+      ],
+      "direct_entitlements": [
+        "Portal_Read"
+      ],
+      "revoked_groups": [],
+      "expected_hidden_sod": false
+    },
+    {
+      "user_id": "USR-110",
+      "department": "payroll_hr",
+      "role_title": "People Operations Partner",
+      "direct_groups": [
+        "GRP_RO_CORP_L1"
+      ],
+      "direct_entitlements": [
+        "Portal_Read"
+      ],
+      "revoked_groups": [],
+      "expected_hidden_sod": false
+    },
+    {
+      "user_id": "USR-111",
+      "department": "payroll_hr",
+      "role_title": "People Operations Partner",
+      "direct_groups": [
+        "GRP_RO_CORP_L1"
+      ],
+      "direct_entitlements": [
+        "Portal_Read"
+      ],
+      "revoked_groups": [],
+      "expected_hidden_sod": false
+    },
+    {
+      "user_id": "USR-112",
+      "department": "payroll_hr",
+      "role_title": "People Operations Partner",
+      "direct_groups": [
+        "GRP_RO_CORP_L1"
+      ],
+      "direct_entitlements": [
+        "Portal_Read"
+      ],
+      "revoked_groups": [],
+      "expected_hidden_sod": false
+    },
+    {
+      "user_id": "USR-113",
+      "department": "payroll_hr",
+      "role_title": "People Operations Partner",
+      "direct_groups": [
+        "GRP_RO_CORP_L1"
+      ],
+      "direct_entitlements": [
+        "Portal_Read"
+      ],
+      "revoked_groups": [],
+      "expected_hidden_sod": false
+    },
+    {
+      "user_id": "USR-114",
+      "department": "payroll_hr",
+      "role_title": "People Operations Partner",
+      "direct_groups": [
+        "GRP_RO_CORP_L1"
+      ],
+      "direct_entitlements": [
+        "Portal_Read"
+      ],
+      "revoked_groups": [],
+      "expected_hidden_sod": false
+    },
+    {
+      "user_id": "USR-115",
+      "department": "payroll_hr",
+      "role_title": "People Operations Partner",
+      "direct_groups": [
+        "GRP_RO_CORP_L1"
+      ],
+      "direct_entitlements": [
+        "Portal_Read"
+      ],
+      "revoked_groups": [],
+      "expected_hidden_sod": false
+    },
+    {
+      "user_id": "USR-116",
+      "department": "payroll_hr",
+      "role_title": "People Operations Partner",
+      "direct_groups": [
+        "GRP_RO_CORP_L1"
+      ],
+      "direct_entitlements": [
+        "Portal_Read"
+      ],
+      "revoked_groups": [],
+      "expected_hidden_sod": false
+    },
+    {
+      "user_id": "USR-117",
+      "department": "payroll_hr",
+      "role_title": "People Operations Partner",
+      "direct_groups": [
+        "GRP_RO_CORP_L1"
+      ],
+      "direct_entitlements": [
+        "Portal_Read"
+      ],
+      "revoked_groups": [],
+      "expected_hidden_sod": false
+    },
+    {
+      "user_id": "USR-118",
+      "department": "payroll_hr",
+      "role_title": "People Operations Partner",
+      "direct_groups": [
+        "GRP_RO_CORP_L1"
+      ],
+      "direct_entitlements": [
+        "Portal_Read"
+      ],
+      "revoked_groups": [],
+      "expected_hidden_sod": false
+    },
+    {
+      "user_id": "USR-119",
+      "department": "payroll_hr",
+      "role_title": "People Operations Partner",
+      "direct_groups": [
+        "GRP_RO_CORP_L1"
+      ],
+      "direct_entitlements": [
+        "Portal_Read"
+      ],
+      "revoked_groups": [],
+      "expected_hidden_sod": false
+    },
+    {
+      "user_id": "USR-120",
+      "department": "payroll_hr",
+      "role_title": "People Operations Partner",
+      "direct_groups": [
+        "GRP_RO_CORP_L1"
+      ],
+      "direct_entitlements": [
+        "Portal_Read"
+      ],
+      "revoked_groups": [],
+      "expected_hidden_sod": false
+    }
+  ]
+}
